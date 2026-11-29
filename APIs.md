@@ -2,7 +2,7 @@
 ## Синтаксис
 `xgl.newBox(name, x, y, width, height, isFilled)` - создаёт прямоугольник определённого размера и на определённой позиции
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 **x** (обязателен) - number, позиция объекта по X
 
@@ -15,7 +15,8 @@
 **isFilled** (обязателен) - boolean, заполнен ли будет объект
 
 ## Пример
-``` lua
+
+```lua
 xgl.newBox("myObject", 1, 1, 10, 10, true)
 ```
 
@@ -23,9 +24,9 @@ xgl.newBox("myObject", 1, 1, 10, 10, true)
 ## Синтаксис
 `xgl.newText(name, text, x, y, align)` - создаёт текст на определённой позиции с определённым выравниванием
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
-**text** (обязателен) - string, содержимое текста
+**text** (обязателен) - string/number, содержимое текста
 
 **x** (обязателен) - number, позиция объекта по X
 
@@ -34,7 +35,8 @@ xgl.newBox("myObject", 1, 1, 10, 10, true)
 **align** (обязателен) - string, выравнивание текста. Может быть `left`, `center` или `right`
 
 ## Пример
-``` lua
+
+```lua
 xgl.newText("myText", "Hello world", 2, 2, "left")
 ```
 
@@ -42,10 +44,11 @@ xgl.newText("myText", "Hello world", 2, 2, "left")
 ## Синтаксис
 `xgl.newGroup(name)` - создаёт группу
 
-**name** (обязателен) - object, имя группы
+**name** (обязателен) - string/number, имя группы
 
 ## Пример
-``` lua
+
+```lua
 xgl.newGroup("myGroup")
 ```
 
@@ -53,7 +56,7 @@ xgl.newGroup("myGroup")
 ## Синтаксис
 `xgl.newLine(name, startX, startY, endX, endY)` - создаёт линию, которая проходит с одной точки в другую
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 **startX** (обязателен) - number, позиция первой точки по X
 
@@ -64,15 +67,50 @@ xgl.newGroup("myGroup")
 **endY** (обязателен) - number, позиция второй точки по Y
 
 ## Пример
-``` lua
+
+```lua
 xgl.newLine("myLine", 1, 1, 51, 19)
+```
+
+# xgl.newImageNfp()
+## Синтаксис
+`xgl.newImageNfp(name, image, x, y)` - создаёт изображение в формате NFP на определённой позиции
+
+**name** (обязателен) - string/number, имя объекта
+
+**image** (обязателен) - table, изображение в формате NFP (см. `paintutils.loadImage`)
+
+**x** (обязателен) - number, позиция объекта по X
+
+**y** (обязателен) - number, позиция объекта по Y
+
+## Пример
+
+```lua
+local image = paintutils.loadImage("myImage.nfp")
+xgl.newImageNfp("myImage", image, 1, 1)
+```
+
+# xgl.setImageNfp()
+## Синтаксис
+`xgl.setImageNfp(name, image)` - изменяет изображение объекта типа `imageNfp`
+
+**name** (обязателен) - string/number, имя объекта
+
+**image** (обязателен) - table, новое изображение в формате NFP
+
+## Пример
+
+```lua
+local image = paintutils.loadImage("anotherImage.nfp")
+xgl.setImageNfp("myImage", image)
 ```
 
 # xgl.setLinePoses()
 ## Синтаксис
 `xgl.setLinePoses(name, startX, startY, endX, endY)` - изменяет позиции начала и конца линии
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 **startX** (обязателен) - number, новая позиция первой точки по X
 
@@ -83,7 +121,8 @@ xgl.newLine("myLine", 1, 1, 51, 19)
 **endY** (обязателен) - number, новая позиция второй точки по Y
 
 ## Пример
-``` lua
+
+```lua
 xgl.setLinePoses("myLine", 2, 2, 40, 15)
 ```
 
@@ -91,38 +130,39 @@ xgl.setLinePoses("myLine", 2, 2, 40, 15)
 ## Синтаксис
 `xgl.insert(name, object)` - помещает объект в группу
 
-**name** (обязателен) - object, имя группы
+**name** (обязателен) - string/number, имя группы
 
-**object** (обязателен) - object, имя объекта, который нужно поместить в группу
+**object** (обязателен) - string/number, имя объекта, который нужно поместить в группу
 
 ## Пример
-``` lua
+
+```lua
 xgl.insert("myGroup", "myObject")
 ```
 
 # xgl.extract()
 ## Синтаксис
-`xgl.extract(name, object)` - извлекает объект из группы
+`xgl.extract(object)` - извлекает объект из группы (возвращает в корень)
 
-**name** (обязателен) - object, имя группы
-
-**object** (обязателен) - object, имя объекта, который нужно извлечь из группы
+**object** (обязателен) - string/number, имя объекта, который нужно извлечь из группы
 
 ## Пример
-``` lua
-xgl.extract("myGroup", "myObject")
+
+```lua
+xgl.extract("myObject")
 ```
 
 # xgl.setColor()
 ## Синтаксис
 `xgl.setColor(name, color)` - изменяет цвет объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 **color** (обязателен) - number, новый цвет объекта (используйте `colors.` или `colours.`)
 
 ## Пример
-``` lua
+
+```lua
 xgl.setColor("myObject", colors.red)
 ```
 
@@ -130,12 +170,13 @@ xgl.setColor("myObject", colors.red)
 ## Синтаксис
 `xgl.setBackgroundColor(name, color)` - изменяет цвет фона текста
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 **color** (обязателен) - number, новый цвет фона (используйте `colors.` или `colours.`)
 
 ## Пример
-``` lua
+
+```lua
 xgl.setBackgroundColor("myText", colors.blue)
 ```
 
@@ -143,28 +184,45 @@ xgl.setBackgroundColor("myText", colors.blue)
 ## Синтаксис
 `xgl.getColor(name)` - возвращает текущий цвет объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 ## Возвращает
 `number` - цвет объекта
 
 ## Пример
-``` lua
+
+```lua
 local color = xgl.getColor("myObject")
+```
+
+# xgl.getBackgroundColor()
+## Синтаксис
+`xgl.getBackgroundColor(name)` - возвращает текущий цвет фона текста
+
+**name** (обязателен) - string/number, имя объекта
+
+## Возвращает
+`number` - цвет фона объекта
+
+## Пример
+
+```lua
+local bgColor = xgl.getBackgroundColor("myText")
 ```
 
 # xgl.setPos()
 ## Синтаксис
 `xgl.setPos(name, x, y)` - изменяет позицию объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 **x** (обязателен) - number, новая позиция объекта по X
 
 **y** (обязателен) - number, новая позиция объекта по Y
 
 ## Пример
-``` lua
+
+```lua
 xgl.setPos("myObject", 5, 5)
 ```
 
@@ -172,13 +230,14 @@ xgl.setPos("myObject", 5, 5)
 ## Синтаксис
 `xgl.getPos(name)` - возвращает текущую позицию объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 ## Возвращает
 `number, number` - позиция объекта по X и по Y
 
 ## Пример
-``` lua
+
+```lua
 local x, y = xgl.getPos("myObject")
 ```
 
@@ -186,12 +245,13 @@ local x, y = xgl.getPos("myObject")
 ## Синтаксис
 `xgl.setWidth(name, width)` - изменяет ширину объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 **width** (обязателен) - number, новая ширина объекта
 
 ## Пример
-``` lua
+
+```lua
 xgl.setWidth("myObject", 20)
 ```
 
@@ -199,12 +259,13 @@ xgl.setWidth("myObject", 20)
 ## Синтаксис
 `xgl.setHeight(name, height)` - изменяет высоту объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 **height** (обязателен) - number, новая высота объекта
 
 ## Пример
-``` lua
+
+```lua
 xgl.setHeight("myObject", 20)
 ```
 
@@ -212,13 +273,14 @@ xgl.setHeight("myObject", 20)
 ## Синтаксис
 `xgl.getWidth(name)` - возвращает текущую ширину объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 ## Возвращает
 `number` - ширина объекта
 
 ## Пример
-``` lua
+
+```lua
 local width = xgl.getWidth("myObject")
 ```
 
@@ -226,13 +288,14 @@ local width = xgl.getWidth("myObject")
 ## Синтаксис
 `xgl.getHeight(name)` - возвращает текущую высоту объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 ## Возвращает
 `number` - высота объекта
 
 ## Пример
-``` lua
+
+```lua
 local height = xgl.getHeight("myObject")
 ```
 
@@ -240,14 +303,15 @@ local height = xgl.getHeight("myObject")
 ## Синтаксис
 `xgl.setSize(name, width, height)` - изменяет ширину и высоту объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 **width** (обязателен) - number, новая ширина объекта
 
 **height** (обязателен) - number, новая высота объекта
 
 ## Пример
-``` lua
+
+```lua
 xgl.setSize("myObject", 20, 20)
 ```
 
@@ -255,13 +319,14 @@ xgl.setSize("myObject", 20, 20)
 ## Синтаксис
 `xgl.getSize(name)` - возвращает текущие ширину и высоту объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 ## Возвращает
 `number, number` - ширина и высота объекта
 
 ## Пример
-``` lua
+
+```lua
 local width, height = xgl.getSize("myObject")
 ```
 
@@ -269,12 +334,13 @@ local width, height = xgl.getSize("myObject")
 ## Синтаксис
 `xgl.setText(name, text)` - изменяет содержимое текста
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
-**text** (обязателен) - string, новое содержимое текста
+**text** (обязателен) - string/number, новое содержимое текста
 
 ## Пример
-``` lua
+
+```lua
 xgl.setText("myText", "New text")
 ```
 
@@ -282,12 +348,13 @@ xgl.setText("myText", "New text")
 ## Синтаксис
 `xgl.rename(oldName, newName)` - переименовывает объект
 
-**oldName** (обязателен) - object, текущее имя объекта
+**oldName** (обязателен) - string/number, текущее имя объекта
 
-**newName** (обязателен) - object, новое имя объекта
+**newName** (обязателен) - string/number, новое имя объекта
 
 ## Пример
-``` lua
+
+```lua
 xgl.rename("myObject", "myNewObject")
 ```
 
@@ -295,10 +362,11 @@ xgl.rename("myObject", "myNewObject")
 ## Синтаксис
 `xgl.remove(name)` - удаляет объект
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 ## Пример
-``` lua
+
+```lua
 xgl.remove("myObject")
 ```
 
@@ -306,12 +374,13 @@ xgl.remove("myObject")
 ## Синтаксис
 `xgl.setVisibility(name, state)` - изменяет видимость объекта
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 **state** (обязателен) - boolean, новая видимость объекта
 
 ## Пример
-``` lua
+
+```lua
 xgl.setVisibility("myObject", false)
 ```
 
@@ -319,13 +388,14 @@ xgl.setVisibility("myObject", false)
 ## Синтаксис
 `xgl.isExists(name)` - проверяет, существует ли объект
 
-**name** (обязателен) - object, имя объекта
+**name** (обязателен) - string/number, имя объекта
 
 ## Возвращает
 `boolean` - существует ли объект
 
 ## Пример
-``` lua
+
+```lua
 if xgl.isExists("myObject") then
     print("Object exists")
 end
@@ -336,7 +406,8 @@ end
 `xgl.draw()` - отрисовывает все видимые объекты на экране
 
 ## Пример
-``` lua
+
+```lua
 xgl.draw()
 ```
 
@@ -348,7 +419,8 @@ xgl.draw()
 `number, string, string` - мажорная версия, версия в виде строки, информация об авторских правах
 
 ## Пример
-``` lua
+
+```lua
 local major, version, copyright = xgl.ver()
-print(version) -- "1.0"
+print(version) -- "1.1"
 ```
