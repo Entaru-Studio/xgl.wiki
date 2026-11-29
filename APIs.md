@@ -91,19 +91,80 @@ local image = paintutils.loadImage("myImage.nfp")
 xgl.newImageNfp("myImage", image, 1, 1)
 ```
 
-# xgl.setImageNfp()
+# xgl.newImageXit()
 ## Синтаксис
-`xgl.setImageNfp(name, image)` - изменяет изображение объекта типа `imageNfp`
+`xgl.newImageXit(name, image, x, y, width, height)` - создаёт изображение в формате XIT на определённой позиции, при необходимости с масштабированием
 
 **name** (обязателен) - string/number, имя объекта
 
-**image** (обязателен) - table, новое изображение в формате NFP
+**image** (обязателен) - table, изображение в формате XIT (см. `xgl.loadImage`)
+
+**x** (обязателен) - number, позиция объекта по X
+
+**y** (обязателен) - number, позиция объекта по Y
+
+**width** (необязателен) - number, ширина, до которой нужно масштабировать изображение. Если не указана — используется исходная ширина
+
+**height** (необязателен) - number, высота, до которой нужно масштабировать изображение. Если не указана — используется исходная высота
 
 ## Пример
 
 ```lua
-local image = paintutils.loadImage("anotherImage.nfp")
-xgl.setImageNfp("myImage", image)
+local image = xgl.loadImage("myImage.xit")
+xgl.newImageXit("myImage", image, 1, 1)
+```
+
+```lua
+local image = xgl.loadImage("myImage.xit")
+xgl.newImageXit("myImage", image, 1, 1, 20, 10)
+```
+
+# xgl.newPixel()
+## Синтаксис
+`xgl.newPixel(name, x, y, color)` - создаёт пиксель на определённой позиции
+
+**name** (обязателен) - string/number, имя объекта
+
+**x** (обязателен) - number, позиция объекта по X
+
+**y** (обязателен) - number, позиция объекта по Y
+
+**color** (необязателен) - number, цвет пикселя (используйте `colors.` или `colours.`). По умолчанию `colors.white`
+
+## Пример
+
+```lua
+xgl.newPixel("myPixel", 5, 5, colors.red)
+```
+
+# xgl.loadImage()
+## Синтаксис
+`xgl.loadImage(path)` - загружает изображение из файла в формате JSON (XIT) и возвращает его данные
+
+**path** (обязателен) - string, путь к файлу изображения
+
+## Возвращает
+`table` - данные изображения в формате XIT (поля `image`, `width`, `height`)
+
+## Пример
+
+```lua
+local image = xgl.loadImage("myImage.xit")
+```
+
+# xgl.setImage()
+## Синтаксис
+`xgl.setImage(name, image)` - изменяет изображение объекта типа `imageNfp` или `imageXit`
+
+**name** (обязателен) - string/number, имя объекта
+
+**image** (обязателен) - table, новое изображение
+
+## Пример
+
+```lua
+local image = xgl.loadImage("anotherImage.xit")
+xgl.setImage("myImage", image)
 ```
 
 # xgl.setLinePoses()
@@ -422,5 +483,5 @@ xgl.draw()
 
 ```lua
 local major, version, copyright = xgl.ver()
-print(version) -- "1.1"
+print(version) -- "1.2"
 ```
